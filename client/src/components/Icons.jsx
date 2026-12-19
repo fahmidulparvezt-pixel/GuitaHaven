@@ -1,0 +1,12 @@
+const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const I = ({ children, className = 'h-5 w-5', fill }) => (<svg viewBox="0 0 24 24" className={className} {...base} fill={fill || 'none'}>{children}</svg>);
+export const Heart = ({ filled, className }) => (<I className={className} fill={filled ? 'currentColor' : 'none'}><path d="M12 21s-7-4.6-9.3-9.1C1.2 8.8 3 5 6.6 5c2 0 3.5 1.1 4.4 2.6h2C13.9 6.1 15.4 5 17.4 5 21 5 22.8 8.8 21.3 11.9 19 16.4 12 21 12 21z" /></I>);
+export const Cart = ({ className }) => (<I className={className}><path d="M3 4h2l2.4 11h10.2L20 7H6" /><circle cx="9" cy="19.5" r="1.4" /><circle cx="17" cy="19.5" r="1.4" /></I>);
+export const Search = ({ className }) => (<I className={className}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></I>);
+export const User = ({ className }) => (<I className={className}><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" /></I>);
+export const Menu = ({ className }) => (<I className={className}><path d="M4 6h16M4 12h16M4 18h16" /></I>);
+export const Close = ({ className }) => (<I className={className}><path d="M6 6l12 12M18 6L6 18" /></I>);
+export const Star = ({ filled, className = 'h-4 w-4' }) => (<I className={className} fill={filled ? 'currentColor' : 'none'}><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z" /></I>);
+export const Chevron = ({ className }) => (<I className={className}><path d="M6 9l6 6 6-6" /></I>);
+export const Trash = ({ className }) => (<I className={className}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></I>);
+export const Check = ({ className }) => (<I className={className}><path d="M5 12l5 5 9-10" /></I>);

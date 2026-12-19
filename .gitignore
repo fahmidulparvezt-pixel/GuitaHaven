@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# secrets (kokhono push korba na)
+.env
+.env.local
+.env.*.local
+
+# build output
+dist/
+build/
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream font-body text-charcoal antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-espresso; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold; outline-style: solid; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-espresso text-cream hover:bg-walnut; }
+  .btn-gold { @apply btn bg-gold text-espresso hover:bg-gold-soft; }
+  .btn-outline { @apply btn border border-walnut/40 text-walnut hover:bg-walnut hover:text-cream; }
+  .input { @apply w-full rounded-lg border border-sand bg-white/70 px-3.5 py-2.5 text-sm placeholder:text-walnut/40 focus:border-gold focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-medium text-walnut; }
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { position: relative; overflow: hidden; background: #e9dcc3; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: shimmer 1.4s infinite; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toastIn .2s ease-out; }
