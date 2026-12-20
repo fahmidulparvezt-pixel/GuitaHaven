@@ -1,5 +1,4 @@
 import dns from 'node:dns';
-dns.setServers(['8.8.8.8', '1.1.1.1']);
 import 'dotenv/config';
 import 'express-async-errors';
 import express from 'express';
@@ -12,11 +11,19 @@ import productRoutes from './routes/products.js';
 import userRoutes from './routes/user.js';
 import orderRoutes from './routes/orders.js';
 import adminRoutes from './routes/admin.js';
+import paymentRoutes, { webhook as stripeWebhook } from './routes/payments.js';
+
+// Some ISPs break the SRV lookup used by mongodb+srv:// URLs; public DNS fixes it
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 const app = express();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+
+// Stripe webhook needs the raw request body, so it is registered before express.json()
+app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), stripeWebhook);
+
 app.use(express.json({ limit: '1mb' }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -25,6 +32,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/me', userRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));

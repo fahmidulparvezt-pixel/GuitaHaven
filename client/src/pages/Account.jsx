@@ -25,6 +25,9 @@ export default function Account() {
     if (!window.confirm('Cancel this order?')) return;
     try { await api(`/orders/${id}/cancel`, { method: 'PUT' }); toast('Order cancelled'); loadOrders(); } catch (err) { toast(err.message, 'error'); }
   };
+  const payNow = async (id) => {
+    try { const { url } = await api('/payments/checkout-session', { method: 'POST', body: { orderId: id } }); window.location.href = url; } catch (err) { toast(err.message, 'error'); }
+  };
   const steps = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered'];
 
   return (
@@ -59,7 +62,10 @@ export default function Account() {
                 </ol>
               )}
               <ul className="mt-4 flex flex-wrap gap-3">{o.items.map((i) => <li key={i.product} className="flex items-center gap-2 text-sm"><ProductImage src={i.image} product={{ name: i.name }} className="h-12 w-12 rounded-lg" />{i.name} × {i.qty}</li>)}</ul>
-              {o.status === 'Pending' && <button onClick={() => cancel(o.orderId)} className="btn-outline mt-4 !py-1.5">Cancel order</button>}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {o.paymentMethod === 'Online' && o.paymentStatus === 'Pending' && o.status !== 'Cancelled' && <button onClick={() => payNow(o.orderId)} className="btn-gold !py-1.5">Pay now</button>}
+                {o.status === 'Pending' && <button onClick={() => cancel(o.orderId)} className="btn-outline !py-1.5">Cancel order</button>}
+              </div>
             </article>
           ))}
         </div>

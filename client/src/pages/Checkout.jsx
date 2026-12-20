@@ -33,6 +33,15 @@ export default function Checkout() {
     try {
       const { order } = await api('/orders', { method: 'POST', body: { customer: f, paymentMethod: pay } });
       setCart([]);
+      if (pay === 'Online') {
+        try {
+          const { url } = await api('/payments/checkout-session', { method: 'POST', body: { orderId: order.orderId } });
+          window.location.href = url; // Stripe's secure payment page
+          return;
+        } catch (e) {
+          toast(`${e.message}. You can pay from your order page.`, 'error');
+        }
+      }
       nav(`/order/${order.orderId}`, { replace: true });
     } catch (e) { toast(e.message, 'error'); setBusy(false); }
   };
@@ -62,7 +71,7 @@ export default function Checkout() {
         <section className="rounded-2xl border border-sand/70 bg-white/60 p-6">
           <h2 className="mb-4 text-2xl font-semibold">Payment method</h2>
           <div className="space-y-3">
-            {[['COD', 'Cash on delivery', 'Pay the courier when your order arrives.'], ['Online', 'Online payment', 'Your order is held until our team verifies your payment. We will email you the payment steps.']].map(([v, t, d]) => (
+            {[['COD', 'Cash on delivery', 'Pay the courier when your order arrives.'], ['Online', 'Pay online by card', 'You will be taken to Stripe to pay securely. Your order is confirmed once the payment succeeds.']].map(([v, t, d]) => (
               <label key={v} className={`flex cursor-pointer gap-3 rounded-xl border p-4 ${pay === v ? 'border-gold bg-beige/50' : 'border-sand'}`}>
                 <input type="radio" name="pay" className="mt-1 accent-walnut" checked={pay === v} onChange={() => setPay(v)} />
                 <span><span className="block font-semibold text-espresso">{t}</span><span className="text-sm text-walnut/80">{d}</span></span>
@@ -79,10 +88,10 @@ export default function Checkout() {
         <dl className="mt-3 space-y-2 border-t border-sand pt-3 text-sm">
           <div className="flex justify-between"><dt>Subtotal</dt><dd>{money(cartTotal)}</dd></div>
           <div className="flex justify-between"><dt>Delivery</dt><dd>{delivery ? money(delivery) : 'Free'}</dd></div>
-          <div className="flex justify-between"><dt>Payment</dt><dd>{pay === 'COD' ? 'Cash on delivery' : 'Online payment'}</dd></div>
+          <div className="flex justify-between"><dt>Payment</dt><dd>{pay === 'COD' ? 'Cash on delivery' : 'Card (Stripe)'}</dd></div>
           <div className="flex justify-between border-t border-sand pt-3 text-lg font-semibold text-espresso"><dt>Total</dt><dd>{money(cartTotal + delivery)}</dd></div>
         </dl>
-        <button className="btn-primary mt-5 w-full !py-3" disabled={busy}>{busy ? 'Placing order…' : 'Place order'}</button>
+        <button className="btn-primary mt-5 w-full !py-3" disabled={busy}>{busy ? 'Please wait…' : pay === 'Online' ? 'Place order and pay' : 'Place order'}</button>
         <Link to="/cart" className="mt-3 block text-center text-sm text-walnut underline">Back to cart</Link>
       </aside>
     </form>

@@ -27,6 +27,8 @@ const orderSchema = new mongoose.Schema(
     },
     paymentMethod: { type: String, enum: ['COD', 'Online'], required: true },
     paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: 'Pending' },
+    stripeSessionId: String,
+    paidAt: Date,
     status: { type: String, enum: ORDER_STATUSES, default: 'Pending' },
     itemsTotal: Number,
     deliveryCharge: Number,

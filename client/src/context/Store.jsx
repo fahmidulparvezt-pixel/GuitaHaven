@@ -40,6 +40,7 @@ export function StoreProvider({ children }) {
     return user;
   };
   const login = (b) => authenticate('/auth/login', b);
+  const googleLogin = (credential) => authenticate('/auth/google', { credential });
   const register = (b) => authenticate('/auth/register', b);
   const logout = () => { setToken(null); setUser(null); setCart([]); setWishlist([]); toast('You have been logged out'); };
 
@@ -68,7 +69,7 @@ export function StoreProvider({ children }) {
 
   const value = useMemo(() => ({
     user, setUser, booting, cart, setCart, wishlist, toasts, toast,
-    login, register, logout, addToCart, setCartQty, removeFromCart, toggleWishlist, wished, loadUserData,
+    login, register, googleLogin, logout, addToCart, setCartQty, removeFromCart, toggleWishlist, wished, loadUserData,
     cartCount: cart.reduce((s, c) => s + c.qty, 0),
     cartTotal: cart.reduce((s, c) => s + c.product.salePrice * c.qty, 0),
   // eslint-disable-next-line react-hooks/exhaustive-deps
