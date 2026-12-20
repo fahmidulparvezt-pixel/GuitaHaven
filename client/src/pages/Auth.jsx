@@ -39,16 +39,18 @@ function AuthForm({ mode }) {
       <div className="hidden justify-center md:flex"><GuitarArt className="h-96 w-auto -rotate-12 drop-shadow-xl" /></div>
       <div className="mx-auto w-full max-w-md space-y-4 rounded-2xl border border-sand/70 bg-white/60 p-8">
         <h1 className="text-4xl font-semibold">{isLogin ? 'Log in' : 'Create your account'}</h1>
-        <GoogleButton onCredential={onGoogle} />
-        {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
-          <div className="flex items-center gap-3 text-xs text-walnut/60"><span className="h-px flex-1 bg-sand" />or use your email<span className="h-px flex-1 bg-sand" /></div>
-        )}
         <form onSubmit={submit} noValidate className="space-y-4">
           {!isLogin && <div><label className="label" htmlFor="name">Full name</label><input id="name" className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></div>}
           <div><label className="label" htmlFor="email">Email address</label><input id="email" type="email" className="input" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} autoComplete="email" /></div>
           <div><label className="label" htmlFor="password">Password</label><input id="password" type="password" className="input" value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} autoComplete={isLogin ? 'current-password' : 'new-password'} /></div>
           <button className="btn-primary w-full !py-3" disabled={busy}>{busy ? 'Please wait…' : isLogin ? 'Log in' : 'Create account'}</button>
         </form>
+        {import.meta.env.VITE_GOOGLE_CLIENT_ID && (
+          <>
+            <div className="flex items-center gap-3 text-xs text-walnut/60"><span className="h-px flex-1 bg-sand" />or<span className="h-px flex-1 bg-sand" /></div>
+            <GoogleButton onCredential={onGoogle} />
+          </>
+        )}
         <p className="text-center text-sm text-walnut/80">{isLogin ? 'New here?' : 'Already have an account?'} <Link to={isLogin ? '/register' : '/login'} state={loc.state} className="font-semibold text-gold underline">{isLogin ? 'Create an account' : 'Log in'}</Link></p>
       </div>
     </div>

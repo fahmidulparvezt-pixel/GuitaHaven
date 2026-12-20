@@ -3,6 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const SRC = 'https://accounts.google.com/gsi/client';
 
+// Google wants initialize() called only once per page load
+let initialized = false;
+let currentHandler = null;
+
 function loadScript() {
   return new Promise((resolve, reject) => {
     if (window.google?.accounts?.id) return resolve();
@@ -17,9 +21,8 @@ function loadScript() {
 // Renders the official "Continue with Google" button. onCredential receives the Google ID token.
 export default function GoogleButton({ onCredential }) {
   const box = useRef(null);
-  const cb = useRef(onCredential);
   const [failed, setFailed] = useState(false);
-  cb.current = onCredential;
+  currentHandler = onCredential;
 
   useEffect(() => {
     if (!CLIENT_ID) return;
@@ -27,7 +30,10 @@ export default function GoogleButton({ onCredential }) {
     loadScript()
       .then(() => {
         if (cancelled || !box.current) return;
-        window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r) => cb.current(r.credential) });
+        if (!initialized) {
+          window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: (r) => currentHandler?.(r.credential) });
+          initialized = true;
+        }
         window.google.accounts.id.renderButton(box.current, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 320 });
       })
       .catch(() => !cancelled && setFailed(true));
